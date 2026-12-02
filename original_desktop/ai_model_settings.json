@@ -1,0 +1,5 @@
+{
+  "primary_model": "J:\\Repository\\drone_acoustic_detector\\models\\audio_model.pt",
+  "secondary_model": "J:\\Repository\\drone_acoustic_detector\\models\\audio_model - Copy.pt",
+  "drone_model": ""
+}

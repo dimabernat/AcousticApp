@@ -1,0 +1,142 @@
+{
+  "airplane_propeller": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "animal": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "car": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "dog_drinking": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "drink": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "drone": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "drone_human": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "drones": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "f1": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "guns": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "human": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "human_keyboared_presss": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "human_other": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "human_song": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "import_mic1": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "mic1_drone": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "mic1_not": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "mic1_song": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "military_vehicles": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "military_vehicles/tank": {
+    "affiliation": "unspecified",
+    "parent": "military_vehicles"
+  },
+  "military_vehicles/tank/abrams": {
+    "affiliation": "unspecified",
+    "parent": "military_vehicles/tank"
+  },
+  "military_vehicles/tank/t55": {
+    "affiliation": "unspecified",
+    "parent": "military_vehicles/tank"
+  },
+  "motorcycle": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "nature": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "naute": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "noise": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "not_drone": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "other": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "song": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "t55": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "t55_am2": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "toyota_hillux_engine": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "train": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "truck_bus": {
+    "affiliation": "unspecified",
+    "parent": null
+  },
+  "unlabeled": {
+    "affiliation": "unspecified",
+    "parent": null
+  }
+}

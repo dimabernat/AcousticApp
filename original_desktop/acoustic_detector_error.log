@@ -1,0 +1,1035 @@
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-19 14:35:01
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1586, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-21 00:55:48
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\appNew.py", line 1500, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\appNew.py", line 1314, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\appNew.py", line 1260, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:06:43
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1574, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1388, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1334, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:54:42
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1669, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1483, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:55:18
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 324, in _delete_pending_path
+    refresh()
+    ~~~~~~~^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1483, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:55:49
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1618, in <lambda>
+    command=lambda path=p: load_clip(path))
+                           ~~~~~~~~~^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:58:10
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1091, in finished
+    self._manual_alert_found(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        path,
+        ^^^^^
+        category,
+        ^^^^^^^^^
+        confidence,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1128, in _manual_alert_found
+    self.open_review(focus_path=path, resume_when_done=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1669, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1483, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:58:21
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 852, in start
+    self.open_review(focus_path=self.last_clip, resume_when_done=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1669, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1483, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 01:58:36
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1669, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1483, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1429, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 14:50:51
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1318, in open_audio_for_tag
+    self.open_dataset_manager(path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 826, in open_dataset_manager
+    ttk.Button(toolbar2, text="CLOSE", command=close).pack(side="right", padx=3)
+                                               ^^^^^
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+================================================================================
+2026-09-21 14:50:58
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 1318, in open_audio_for_tag
+    self.open_dataset_manager(path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 826, in open_dataset_manager
+    ttk.Button(toolbar2, text="CLOSE", command=close).pack(side="right", padx=3)
+                                               ^^^^^
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+================================================================================
+2026-09-21 14:51:30
+NameError: cannot access free variable 'close' where it is not associated with a value in enclosing scope
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 720, in <lambda>
+    win.protocol("WM_DELETE_WINDOW", lambda: close())
+                                             ^^^^^
+NameError: cannot access free variable 'close' where it is not associated with a value in enclosing scope
+
+================================================================================
+2026-09-21 14:51:32
+NameError: cannot access free variable 'close' where it is not associated with a value in enclosing scope
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 720, in <lambda>
+    win.protocol("WM_DELETE_WINDOW", lambda: close())
+                                             ^^^^^
+NameError: cannot access free variable 'close' where it is not associated with a value in enclosing scope
+
+================================================================================
+2026-09-21 14:51:38
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 826, in open_dataset_manager
+    ttk.Button(toolbar2, text="CLOSE", command=close).pack(side="right", padx=3)
+                                               ^^^^^
+UnboundLocalError: cannot access local variable 'close' where it is not associated with a value
+
+================================================================================
+2026-09-21 14:53:58
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 2548, in open_review
+    refresh(select_path=start_path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 2362, in refresh
+    load_clip(target)
+    ~~~~~~~~~^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 2308, in load_clip
+    top_label, top_conf = self._best_prediction(meta)
+                          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: App._best_prediction() takes 1 positional argument but 2 were given
+
+================================================================================
+2026-09-21 15:15:17
+NameError: cannot access free variable 'e' where it is not associated with a value in enclosing scope
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\wave_editor.py", line 345, in <lambda>
+    self.win.after(0, lambda: self.status_var.set(f"Playback error: {e}"))
+                                                                     ^
+NameError: cannot access free variable 'e' where it is not associated with a value in enclosing scope
+
+================================================================================
+2026-09-21 15:15:46
+NameError: cannot access free variable 'e' where it is not associated with a value in enclosing scope
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\wave_editor.py", line 345, in <lambda>
+    self.win.after(0, lambda: self.status_var.set(f"Playback error: {e}"))
+                                                                     ^
+NameError: cannot access free variable 'e' where it is not associated with a value in enclosing scope
+
+================================================================================
+2026-09-22 10:05:04
+TclError: invalid command name ".!toplevel3.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4704, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel3.!text"
+
+================================================================================
+2026-09-22 10:05:04
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4704, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-22 10:05:04
+TclError: invalid command name ".!toplevel3.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4704, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel3.!text"
+
+================================================================================
+2026-09-22 10:05:04
+TclError: invalid command name ".!toplevel.!text"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4704, in write
+    widget.configure(state="normal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1849, in configure
+    return self._configure('configure', cnf, kw)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 1833, in _configure
+    self.tk.call(_flatten((self._w, cmd)) + self._options(cnf))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: invalid command name ".!toplevel.!text"
+
+================================================================================
+2026-09-22 10:14:03
+TypeError: Wm.wm_geometry() takes from 1 to 2 positional arguments but 3 were given
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 3445, in <lambda>
+    ttk.Button(row, text="✎", width=3, command=lambda path=p: edit_row(path)).pack(side="left", padx=1)
+                                                              ~~~~~~~~^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 3331, in edit_row
+    self.open_pending_wave_editor(path, parent=win, on_saved=lambda edited_path: refresh(select_path=edited_path))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 2742, in open_pending_wave_editor
+    win.geometry(980, 720)
+    ~~~~~~~~~~~~^^^^^^^^^^
+TypeError: Wm.wm_geometry() takes from 1 to 2 positional arguments but 3 were given
+
+================================================================================
+2026-09-22 17:03:43
+NameError: name 'body' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4578, in open_operator_alert_manager
+    body.pack(fill="both", expand=True, padx=12, pady=4)
+    ^^^^
+NameError: name 'body' is not defined
+
+================================================================================
+2026-09-22 17:06:37
+NameError: name 'body' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4578, in open_operator_alert_manager
+    body.pack(fill="both", expand=True, padx=12, pady=4)
+    ^^^^
+NameError: name 'body' is not defined
+
+================================================================================
+2026-09-22 17:07:02
+NameError: name 'body' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4578, in open_operator_alert_manager
+    body.pack(fill="both", expand=True, padx=12, pady=4)
+    ^^^^
+NameError: name 'body' is not defined
+
+================================================================================
+2026-09-22 17:07:11
+NameError: name 'body' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4578, in open_operator_alert_manager
+    body.pack(fill="both", expand=True, padx=12, pady=4)
+    ^^^^
+NameError: name 'body' is not defined
+
+================================================================================
+2026-09-25 19:39:00
+TclError: expected floating-point number but got ""
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 3569, in <lambda>
+    var.trace_add("write", lambda *_: draw_editor_wave())
+                                      ~~~~~~~~~~~~~~~~^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 3191, in draw_editor_wave
+    ne = max(0.0, min(duration, float(noise_end_var.get()))) / duration
+                                      ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 618, in get
+    return self._tk.getdouble(self._tk.globalgetvar(self._name))
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: expected floating-point number but got ""
+
+================================================================================
+2026-09-25 19:41:24
+TclError: bad window path name ".!toplevel"
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 3918, in delete_checked
+    messagebox.showinfo("Bulk delete complete", msg, parent=win)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\messagebox.py", line 90, in showinfo
+    return _show(title, message, INFO, OK, **options)
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\messagebox.py", line 78, in _show
+    res = Message(**options).show()
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\commondialog.py", line 47, in show
+    s = master.tk.call(self.command, *master._options(self.options))
+_tkinter.TclError: bad window path name ".!toplevel"
+
+================================================================================
+2026-09-25 22:10:37
+NameError: name 'safe_after' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4322, in open_review_filter
+    populate_tags()
+    ~~~~~~~~~~~~~^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4296, in populate_tags
+    safe_after(lambda i=idx, n=total: scan_status.set(
+    ^^^^^^^^^^
+NameError: name 'safe_after' is not defined
+
+================================================================================
+2026-09-25 22:28:09
+NameError: name 'safe_after' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4307, in populate_tags
+    safe_after(lambda i=idx, n=total: scan_status.set(
+    ^^^^^^^^^^
+NameError: name 'safe_after' is not defined
+
+================================================================================
+2026-09-25 22:28:09
+NameError: name 'safe_after' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4338, in open_review_filter
+    populate_tags()
+    ~~~~~~~~~~~~~^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4307, in populate_tags
+    safe_after(lambda i=idx, n=total: scan_status.set(
+    ^^^^^^^^^^
+NameError: name 'safe_after' is not defined
+
+================================================================================
+2026-09-25 22:37:22
+NameError: name 'status_var' is not defined
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4271, in apply_filter
+    _apply_filter_spec(spec, source_files)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4075, in _apply_filter_spec
+    status_var.set(f"{status_prefix} {len(files_snapshot):,} pending recordings in background…")
+    ^^^^^^^^^^
+NameError: name 'status_var' is not defined
+
+================================================================================
+2026-09-26 23:03:23
+TypeError: App.open_batch_ai_review.<locals>.render_tab() missing 1 required positional argument: 'key'
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4684, in _batch_save_single_to_data
+    p.unlink(missing_ok=True); p.with_suffix('.json').unlink(missing_ok=True); render_all()
+                                                                               ~~~~~~~~~~^^
+TypeError: App.open_batch_ai_review.<locals>.render_tab() missing 1 required positional argument: 'key'
+
+================================================================================
+2026-09-26 23:20:25
+LibsndfileError: Error opening 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231836_521595_0.00-2.00.wav': System error.
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4692, in _batch_save_single_to_data
+    save_imported_audio_direct(p,label,'unspecified',import_batch_id=meta.get('batch_id','batch_ai'),parsed_tag=label,original_name=p.name,bulk_name='Batch AI staged segment')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\recorder.py", line 114, in save_imported_audio_direct
+    audio, rate = sf.read(str(source_path), dtype="float32", always_2d=False)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\site-packages\soundfile.py", line 313, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   subtype, endian, format, closefd) as f:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\site-packages\soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\site-packages\soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231836_521595_0.00-2.00.wav': System error.
+
+================================================================================
+2026-09-26 23:20:27
+PermissionError: [WinError 5] Access is denied: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231837_920020_0.00-2.00.wav'
+Windows error number: 5
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4693, in _batch_save_single_to_data
+    p.unlink(missing_ok=True); p.with_suffix('.json').unlink(missing_ok=True); render_all()
+    ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 746, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231837_920020_0.00-2.00.wav'
+
+================================================================================
+2026-09-26 23:20:29
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231838_667371_0.00-2.00.json'
+Windows error number: 32
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4693, in _batch_save_single_to_data
+    p.unlink(missing_ok=True); p.with_suffix('.json').unlink(missing_ok=True); render_all()
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 746, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231838_667371_0.00-2.00.json'
+
+================================================================================
+2026-09-26 23:20:29
+FileNotFoundError: J:\Repository\drone_acoustic_detector\pending_ai_batches\batch_20260926_231816\auto_ready\drone\segment_20260926_231838_667371_0.00-2.00.wav
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4692, in _batch_save_single_to_data
+    save_imported_audio_direct(p,label,'unspecified',import_batch_id=meta.get('batch_id','batch_ai'),parsed_tag=label,original_name=p.name,bulk_name='Batch AI staged segment')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\recorder.py", line 112, in save_imported_audio_direct
+    raise FileNotFoundError(str(source_path))
+FileNotFoundError: J:\Repository\drone_acoustic_detector\pending_ai_batches\batch_20260926_231816\auto_ready\drone\segment_20260926_231838_667371_0.00-2.00.wav
+
+================================================================================
+2026-09-26 23:20:30
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231839_312060_0.00-2.00.json'
+Windows error number: 32
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4693, in _batch_save_single_to_data
+    p.unlink(missing_ok=True); p.with_suffix('.json').unlink(missing_ok=True); render_all()
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 746, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'J:\\Repository\\drone_acoustic_detector\\pending_ai_batches\\batch_20260926_231816\\auto_ready\\drone\\segment_20260926_231839_312060_0.00-2.00.json'
+
+================================================================================
+2026-09-26 23:20:30
+FileNotFoundError: J:\Repository\drone_acoustic_detector\pending_ai_batches\batch_20260926_231816\auto_ready\drone\segment_20260926_231839_312060_0.00-2.00.wav
+
+Traceback (most recent call last):
+  File "J:\Repository\drone_acoustic_detector\app.py", line 4692, in _batch_save_single_to_data
+    save_imported_audio_direct(p,label,'unspecified',import_batch_id=meta.get('batch_id','batch_ai'),parsed_tag=label,original_name=p.name,bulk_name='Batch AI staged segment')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "J:\Repository\drone_acoustic_detector\recorder.py", line 112, in save_imported_audio_direct
+    raise FileNotFoundError(str(source_path))
+FileNotFoundError: J:\Repository\drone_acoustic_detector\pending_ai_batches\batch_20260926_231816\auto_ready\drone\segment_20260926_231839_312060_0.00-2.00.wav
+
+================================================================================
+2026-09-26 23:21:18
+TypeError: App.open_batch_ai_review.<locals>.render_tab() missing 1 required positional argument: 'key'
+
+Traceback (most recent call last):
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 2100, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\dimab\AppData\Local\Programs\Python\Python313\Lib\tkinter\__init__.py", line 871, in callit
+    func(*args)
+    ~~~~^^^^^^^
+TypeError: App.open_batch_ai_review.<locals>.render_tab() missing 1 required positional argument: 'key'

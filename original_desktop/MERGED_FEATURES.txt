@@ -1,0 +1,14 @@
+Merged build: Operator View + session recording/replay + fast paged pending review + focus listening + auto resolve + quick Play/Save/Delete actions + 800% playback + pause/resume/stop + numbered pending queue + training buttons.
+- Bulk filename import: derive 1–4 word tags per import, optionally remove numeric-only filename tokens.
+- Import preview groups recordings by proposed tag before importing.
+- Every import has a bulk ID/name and preserves original filename, parsed tag, affiliation, and source metadata.
+- Dataset Manager groups finalized recordings by import bulk and supports bulk playback, multi-select edits, tag-path changes, affiliation changes, deletion, and individual review.
+- Missing hierarchical tag paths can be created automatically when applying a bulk edit.
+
+WAVE/DATA MANAGER UPDATE (2026-09-21)
+- Data Manager remains the single finalized-audio browser.
+- Tag Manager double-click opens Data Manager filtered to the selected tag and every descendant sub-tag.
+- Data Manager now provides PLAY, PLAY ALL, PAUSE, RESUME, STOP, EDIT/RE-TAG, WAVE EDIT, DELETE, and REFRESH controls.
+- Recordings are numbered in the list and have quick-action icon columns: play, re-tag, wave edit, delete.
+- Play and Play All always stop the current playback queue before starting a new one to avoid pygame mixer overlap/race bugs.
+- New Wave Editor: waveform/timeline, total length, playhead progress, click/drag seek, start/end selection, set start/end from playhead, trim to selection, delete selection, undo/redo, save edited copy, replace original.

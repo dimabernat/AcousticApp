@@ -1,0 +1,10 @@
+numpy>=1.26
+scipy>=1.12
+sounddevice>=0.4.7
+soundfile>=0.12.1
+librosa>=0.10.2
+scikit-learn>=1.4
+pandas>=2.2
+matplotlib>=3.8
+torch>=2.2
+pygame>=2.5

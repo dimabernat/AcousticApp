@@ -1,0 +1,14 @@
+{
+  "window_seconds": 2.0,
+  "hop_seconds": 0.5,
+  "min_target_confidence": 0.5,
+  "must_review_below": 0.75,
+  "auto_save_confidence": 0.88,
+  "margin_required": 0.12,
+  "keep_unknown": true,
+  "unknown_mandatory": true,
+  "sort_mode": "Lowest target confidence first",
+  "max_windows_per_file": 260,
+  "merge_gap_seconds": 0.775,
+  "save_only_selected_tags": true
+}
