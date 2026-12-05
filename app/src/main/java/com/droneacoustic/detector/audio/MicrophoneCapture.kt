@@ -12,11 +12,12 @@ import kotlin.concurrent.thread
  */
 class MicrophoneCapture(
     private val onMetrics: (AudioMetrics) -> Unit,
-    private val onError: (String) -> Unit
+    private val onError: (String) -> Unit,
+    private val onPcmFrame: (ShortArray) -> Unit = {}
 ) {
     companion object {
         const val SAMPLE_RATE = 16_000
-        private const val FRAME_SAMPLES = 3_200 // 200 ms
+        private const val FRAME_SAMPLES = 1_600 // 100 ms; allows an exact 0.5-second classifier hop
     }
 
     @Volatile private var running = false
@@ -67,6 +68,7 @@ class MicrophoneCapture(
                     if (read > 0) {
                         sampleCount += read
                         onMetrics(AudioMath.measure(frame, read, sampleCount))
+                        onPcmFrame(frame.copyOf(read))
                     } else if (read < 0 && running) {
                         onError("Microphone read error (AudioRecord code $read).")
                         break

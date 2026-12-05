@@ -1,6 +1,7 @@
 package com.droneacoustic.detector
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
@@ -8,112 +9,162 @@ import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.droneacoustic.detector.audio.AudioMetrics
-import com.droneacoustic.detector.audio.MicrophoneCapture
+import androidx.core.content.FileProvider
+import com.droneacoustic.detector.audio.*
+import com.droneacoustic.detector.data.AudioEvidenceStore
+import com.droneacoustic.detector.inference.DualAudioClassifier
+import com.droneacoustic.detector.inference.ModelPrediction
+import java.io.File
 import java.util.Locale
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import android.media.MediaPlayer as AndroidMediaPlayer
 
 class MainActivity : ComponentActivity() {
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val handler = Handler(Looper.getMainLooper())
+    private val inferenceExecutor = Executors.newSingleThreadExecutor()
+    private val inferenceBusy = AtomicBoolean(false)
+    @Volatile private var aiEngine: DualAudioClassifier? = null
+
     private var capture: MicrophoneCapture? = null
     private var monitoring by mutableStateOf(false)
     private var permissionGranted by mutableStateOf(false)
     private var rms by mutableStateOf(0f)
     private var peak by mutableStateOf(0f)
     private var dbfs by mutableStateOf(-120f)
-    private var capturedSeconds by mutableStateOf(0f)
+    private var seconds by mutableStateOf(0f)
     private var status by mutableStateOf("Microphone stopped")
-    private var errorMessage by mutableStateOf<String?>(null)
+    private var spectrum by mutableStateOf(FloatArray(512))
+    private var peakHz by mutableStateOf(0f)
+    private var latestClip by mutableStateOf<File?>(null)
+    private var feedbackStatus by mutableStateOf("No review submitted")
+    private var aiStatus by mutableStateOf("Loading AI models…")
+    private var ai1Prediction by mutableStateOf<ModelPrediction?>(null)
+    private var ai2Prediction by mutableStateOf<ModelPrediction?>(null)
 
-    private val permissionRequest = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
+    // Evidence ring and classifier ring are separate: both retain the latest two seconds.
+    private val ring = ArrayDeque<Short>(32_000)
+    private val classifierRing = ArrayDeque<Short>(32_000)
+    private var classifierSamplesSinceLastRun = 0
+    private lateinit var store: AudioEvidenceStore
+    private var player: AndroidMediaPlayer? = null
+
+    private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         permissionGranted = granted
-        if (granted) startCapture() else {
-            status = "Microphone permission denied"
-            errorMessage = "Allow microphone access in Android Settings to start monitoring."
-        }
+        if (granted) startCapture() else status = "Microphone permission denied"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        permissionGranted = ContextCompat.checkSelfPermission(
-            this, Manifest.permission.RECORD_AUDIO
-        ) == PackageManager.PERMISSION_GRANTED
-
+        store = AudioEvidenceStore(this)
+        permissionGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        loadAiModels()
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF101820)) {
+                Surface(Modifier.fillMaxSize(), color = Color(0xFF101820)) {
                     Dashboard(
-                        monitoring = monitoring,
-                        permissionGranted = permissionGranted,
-                        rms = rms,
-                        peak = peak,
-                        dbfs = dbfs,
-                        capturedSeconds = capturedSeconds,
-                        status = status,
-                        errorMessage = errorMessage,
-                        onStart = {
-                            errorMessage = null
-                            if (permissionGranted) startCapture()
-                            else permissionRequest.launch(Manifest.permission.RECORD_AUDIO)
-                        },
-                        onStop = { stopCapture() }
+                        monitoring, rms, peak, dbfs, seconds, status, spectrum, peakHz,
+                        latestClip?.name, feedbackStatus, aiStatus, ai1Prediction, ai2Prediction,
+                        { if (permissionGranted) startCapture() else permissionRequest.launch(Manifest.permission.RECORD_AUDIO) },
+                        ::stopCapture, ::saveEvidence, ::playEvidence, ::shareEvidence, ::review
                     )
                 }
             }
         }
     }
 
-    private fun startCapture() {
-        if (monitoring) return
-        errorMessage = null
-        status = "Starting microphone…"
-        val engine = MicrophoneCapture(
-            onMetrics = { metrics -> mainHandler.post { updateMetrics(metrics) } },
-            onError = { message -> mainHandler.post {
-                errorMessage = message
-                status = "Microphone error"
-                monitoring = false
-            } }
-        )
-        capture = engine
-        engine.start()
-        if (engine.isRunning()) {
-            monitoring = true
-            status = "Listening — audio level monitoring"
+    private fun loadAiModels() {
+        inferenceExecutor.execute {
+            try {
+                val engine = DualAudioClassifier(applicationContext)
+                aiEngine = engine
+                handler.post { aiStatus = engine.status }
+            } catch (e: Exception) {
+                handler.post { aiStatus = "AI model loading failed: ${e.message ?: e.javaClass.simpleName}" }
+            }
         }
     }
 
-    private fun updateMetrics(metrics: AudioMetrics) {
-        rms = metrics.rms
-        peak = metrics.peak
-        dbfs = metrics.dbfs
-        capturedSeconds = metrics.samplesCaptured.toFloat() / MicrophoneCapture.SAMPLE_RATE
+    private fun startCapture() {
+        if (monitoring) return
+        synchronized(classifierRing) {
+            classifierRing.clear()
+            classifierSamplesSinceLastRun = 0
+        }
+        ai1Prediction = null
+        ai2Prediction = null
+        status = "Starting microphone…"
+        val engine = MicrophoneCapture(
+            onMetrics = { m -> handler.post {
+                rms = m.rms
+                peak = m.peak
+                dbfs = m.dbfs
+                seconds = m.samplesCaptured.toFloat() / 16_000f
+            } },
+            onError = { e -> handler.post { status = e; monitoring = false } },
+            onPcmFrame = ::processPcmFrame
+        )
+        capture = engine
+        engine.start()
+        monitoring = engine.isRunning()
+        status = if (monitoring) "Listening — live spectrum and AI windows active" else "Microphone unavailable"
+    }
+
+    private fun processPcmFrame(frame: ShortArray) {
+        synchronized(ring) {
+            frame.forEach { ring.addLast(it); if (ring.size > 32_000) ring.removeFirst() }
+        }
+        val completedWindow: FloatArray? = synchronized(classifierRing) {
+            frame.forEach { classifierRing.addLast(it); if (classifierRing.size > 32_000) classifierRing.removeFirst() }
+            classifierSamplesSinceLastRun += frame.size
+            if (classifierRing.size == 32_000 && classifierSamplesSinceLastRun >= 8_000) {
+                classifierSamplesSinceLastRun = 0
+                val snapshot = classifierRing.toShortArray()
+                FloatArray(snapshot.size) { index -> snapshot[index].toFloat() / 32_768f }
+            } else null
+        }
+
+        if (completedWindow != null && inferenceBusy.compareAndSet(false, true)) {
+            inferenceExecutor.execute {
+                try {
+                    val results = aiEngine?.classify(completedWindow)
+                    handler.post {
+                        if (results != null) {
+                            ai1Prediction = results.getOrNull(0)
+                            ai2Prediction = results.getOrNull(1)
+                            val readyCount = results.count { it.ready }
+                            aiStatus = if (readyCount == 2) "Both models analysing live audio" else aiEngine?.status ?: "AI unavailable"
+                        } else {
+                            aiStatus = "AI engine is not available yet"
+                        }
+                    }
+                } catch (e: Exception) {
+                    handler.post { aiStatus = "AI inference failed: ${e.message ?: e.javaClass.simpleName}" }
+                } finally {
+                    inferenceBusy.set(false)
+                }
+            }
+        }
+
+        val sp = SpectrumAnalyzer.analyze(frame)
+        handler.post { spectrum = sp.magnitudes; peakHz = sp.peakHz }
     }
 
     private fun stopCapture() {
@@ -123,99 +174,189 @@ class MainActivity : ComponentActivity() {
         status = "Microphone stopped"
     }
 
-    override fun onStop() {
-        // Stage 2 deliberately stops capture when the app leaves the foreground.
-        // Background listening will be added with a correctly declared microphone foreground service.
-        stopCapture()
-        super.onStop()
+    private fun saveEvidence() {
+        val samples = synchronized(ring) { ring.toShortArray() }
+        if (samples.isEmpty()) { feedbackStatus = "Start listening before saving evidence"; return }
+        latestClip = store.saveClip(samples)
+        feedbackStatus = "Saved ${latestClip?.name}"
     }
 
+    private fun playEvidence() {
+        val file = latestClip ?: return
+        try {
+            player?.release()
+            player = AndroidMediaPlayer().apply { setDataSource(file.absolutePath); prepare(); start() }
+            feedbackStatus = "Playing saved audio"
+        } catch (e: Exception) { feedbackStatus = "Playback failed: ${e.message}" }
+    }
+
+    private fun shareEvidence() {
+        val file = latestClip ?: return
+        try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.files", file)
+            val feedbackFile = store.feedbackFile()
+            val uris = arrayListOf(uri)
+            if (feedbackFile.exists()) uris.add(FileProvider.getUriForFile(this, "$packageName.files", feedbackFile))
+            val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                type = "*/*"
+                putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(intent, "Share audio and training feedback"))
+        } catch (e: Exception) { feedbackStatus = "Share failed: ${e.message}" }
+    }
+
+    private fun review(isDrone: Boolean) {
+        val file = latestClip ?: return
+        store.appendFeedback(file, isDrone)
+        feedbackStatus = if (isDrone) "Human feedback saved: DRONE" else "Human feedback saved: NOT DRONE"
+    }
+
+    override fun onStop() { stopCapture(); super.onStop() }
     override fun onDestroy() {
         stopCapture()
+        player?.release()
+        inferenceExecutor.shutdownNow()
+        aiEngine?.close()
+        aiEngine = null
         super.onDestroy()
     }
 }
 
 @Composable
 private fun Dashboard(
-    monitoring: Boolean,
-    permissionGranted: Boolean,
-    rms: Float,
-    peak: Float,
-    dbfs: Float,
-    capturedSeconds: Float,
-    status: String,
-    errorMessage: String?,
-    onStart: () -> Unit,
-    onStop: () -> Unit
+    monitoring: Boolean, rms: Float, peak: Float, dbfs: Float, seconds: Float, status: String,
+    spectrum: FloatArray, peakHz: Float, clipName: String?, feedback: String, aiStatus: String,
+    ai1: ModelPrediction?, ai2: ModelPrediction?, onStart: () -> Unit, onStop: () -> Unit,
+    onSave: () -> Unit, onPlay: () -> Unit, onShare: () -> Unit, onReview: (Boolean) -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("DRONE ACOUSTIC DETECTOR", color = Color.White, fontSize = 20.sp)
-        Text("Android foundation • Stage 2", color = Color(0xFF9FB3C8), fontSize = 13.sp)
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2A36))
-        ) {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("MICROPHONE", color = Color.White, fontSize = 14.sp)
-                    Spacer(Modifier.weight(1f))
-                    Text(if (monitoring) "LIVE" else "STOPPED",
-                        color = if (monitoring) Color(0xFF59D98E) else Color(0xFFFFC857))
-                }
-                Text(status, color = Color(0xFFB8C7D3), fontSize = 13.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (!monitoring) Button(onClick = onStart, modifier = Modifier.weight(1f)) {
-                        Text(if (permissionGranted) "START LISTENING" else "ALLOW & START")
-                    } else Button(onClick = onStop, modifier = Modifier.weight(1f)) {
-                        Text("STOP")
+    LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Text("DRONE ACOUSTIC DETECTOR", color = Color.White, fontSize = 20.sp)
+            Text("Live acoustic analysis · dual AI", color = Color(0xFF9FB3C8), fontSize = 12.sp)
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2A36))) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("MICROPHONE", color = Color.White)
+                        Spacer(Modifier.weight(1f))
+                        Text(if (monitoring) "LIVE" else "STOPPED", color = if (monitoring) Color(0xFF59D98E) else Color.Yellow)
+                    }
+                    Text(status, color = Color.LightGray, fontSize = 12.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = onStart, enabled = !monitoring, modifier = Modifier.weight(1f)) { Text("START") }
+                        Button(onClick = onStop, enabled = monitoring, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF9B3D45))) { Text("STOP") }
                     }
                 }
             }
         }
-
-        Text("LIVE AUDIO LEVELS", color = Color.White, fontSize = 15.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MetricCard("RMS", String.format(Locale.US, "%.4f", rms), Modifier.weight(1f))
-            MetricCard("PEAK", String.format(Locale.US, "%.4f", peak), Modifier.weight(1f))
+        item {
+            Text("LIVE FREQUENCY SPECTRUM", color = Color.White)
+            SpectrumView(spectrum, Modifier.fillMaxWidth().height(170.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("20 Hz", color = Color.LightGray, fontSize = 10.sp)
+                Text("4 kHz", color = Color.LightGray, fontSize = 10.sp)
+                Text("8 kHz", color = Color.LightGray, fontSize = 10.sp)
+            }
+            Text("Strongest FFT bin: ${String.format(Locale.US, "%.1f", peakHz)} Hz", color = Color(0xFF80DDAA))
         }
-        MetricCard("LEVEL", String.format(Locale.US, "%.1f dBFS", dbfs), Modifier.fillMaxWidth())
-        MetricCard("CAPTURED", String.format(Locale.US, "%.1f seconds", capturedSeconds), Modifier.fillMaxWidth())
-
-        if (errorMessage != null) {
-            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF48272B))) {
-                Text(errorMessage, color = Color.White, modifier = Modifier.padding(14.dp))
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SmallMetric("RMS", String.format(Locale.US, "%.4f", rms), Modifier.weight(1f))
+                SmallMetric("PEAK", String.format(Locale.US, "%.4f", peak), Modifier.weight(1f))
+                SmallMetric("dBFS", String.format(Locale.US, "%.1f", dbfs), Modifier.weight(1f))
+            }
+            Text("Captured: ${String.format(Locale.US, "%.1f", seconds)} sec", color = Color.LightGray, fontSize = 12.sp)
+        }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF202F3A))) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("TWO-MODEL AI CLASSIFICATION", color = Color.White)
+                    Text(aiStatus, color = Color(0xFF80DDAA), fontSize = 12.sp)
+                    ModelResultCard("AI 1 · PRIMARY DETECTOR", ai1)
+                    ModelResultCard("AI 2 · SECOND OPINION", ai2)
+                    val firstReady = ai1?.takeIf { it.ready }
+                    val secondReady = ai2?.takeIf { it.ready }
+                    val bothReady = firstReady != null && secondReady != null
+                    val disagreement = bothReady && firstReady!!.label != secondReady!!.label
+                    if (bothReady) {
+                        val firstLabel = firstReady!!.label
+                        Text(
+                            if (disagreement) "THE TWO MODELS DISAGREE" else "THE TWO MODELS AGREE ON: ${firstLabel.uppercase(Locale.US)}",
+                            color = if (disagreement) Color(0xFFFFC36B) else Color(0xFF80DDAA), fontSize = 12.sp
+                        )
+                    } else {
+                        Text("Waiting for both models and the first complete 2-second audio window.", color = Color.LightGray, fontSize = 11.sp)
+                    }
+                    Text("Scores are model softmax scores, not calibrated probabilities. A disagreement is shown rather than hidden.", color = Color.LightGray, fontSize = 10.sp)
+                }
             }
         }
-
-        Spacer(Modifier.height(2.dp))
-        Text("AI CLASSIFICATION: NOT CONNECTED", color = Color(0xFFFFC857), fontSize = 14.sp)
-        Text(
-            "The original PyTorch model file was not included in the recovered desktop archive. " +
-                "This build captures and measures microphone audio; it does not invent drone predictions.",
-            color = Color(0xFFB8C7D3), fontSize = 12.sp
-        )
-        Spacer(Modifier.weight(1f))
-        Text("Input format: 16 kHz • mono • PCM 16-bit • 200 ms frames",
-            color = Color(0xFF78909C), fontSize = 11.sp)
+        item {
+            Text("AUDIO EVIDENCE & HUMAN FEEDBACK", color = Color.White)
+            Text("Save the most recent 2 seconds of microphone audio as a WAV clip.", color = Color.LightGray, fontSize = 12.sp)
+            Button(onClick = onSave, enabled = monitoring, modifier = Modifier.fillMaxWidth()) { Text("SAVE LAST 2 SECONDS") }
+            Text(clipName ?: "No audio clip saved yet", color = Color(0xFFB8C7D3), fontSize = 12.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onPlay, enabled = clipName != null, modifier = Modifier.weight(1f)) { Text("PLAY") }
+                OutlinedButton(onClick = onShare, enabled = clipName != null, modifier = Modifier.weight(1f)) { Text("SHARE / EXPORT") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { onReview(true) }, enabled = clipName != null, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28784E))) { Text("CONFIRM DRONE") }
+                OutlinedButton(onClick = { onReview(false) }, enabled = clipName != null, modifier = Modifier.weight(1f)) { Text("NOT DRONE") }
+            }
+            Text(feedback, color = Color(0xFF9FB3C8), fontSize = 11.sp)
+            Text("Saved files: Android/data/com.droneacoustic.detector/files/DroneAcoustic/evidence", color = Color.LightGray, fontSize = 10.sp)
+        }
+        item { Text("Input: 16 kHz · mono · PCM16 · FFT 1024 · AI window 2.0 sec / hop 0.5 sec", color = Color(0xFF78909C), fontSize = 10.sp) }
     }
 }
 
 @Composable
-private fun MetricCard(title: String, value: String, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2A36))
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(title, color = Color(0xFF9FB3C8), fontSize = 11.sp)
-            Text(value, color = Color.White, fontSize = 21.sp)
+private fun ModelResultCard(title: String, prediction: ModelPrediction?) {
+    Column(Modifier.fillMaxWidth().background(Color(0xFF17232C), RoundedCornerShape(8.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(title, color = Color(0xFF9FB3C8), fontSize = 10.sp)
+        if (prediction == null) {
+            Text("Waiting for model…", color = Color.LightGray, fontSize = 13.sp)
+        } else if (!prediction.ready) {
+            Text(prediction.label, color = Color(0xFFFFC36B), fontSize = 13.sp)
+            prediction.error?.let { Text(it, color = Color.LightGray, fontSize = 10.sp) }
+        } else {
+            Text("${prediction.label.uppercase(Locale.US)}  ·  ${(prediction.score * 100f).toInt()}% score", color = Color.White, fontSize = 15.sp)
+            val alternatives = prediction.candidates.drop(1).take(2).joinToString("   ") { "${it.first}: ${(it.second * 100f).toInt()}%" }
+            if (alternatives.isNotBlank()) Text("Also considered: $alternatives", color = Color.LightGray, fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+private fun SpectrumView(values: FloatArray, modifier: Modifier = Modifier) {
+    Canvas(modifier.background(Color(0xFF0A1118), RoundedCornerShape(12.dp)).padding(8.dp)) {
+        val n = minOf(values.size, 256)
+        if (n < 2) return@Canvas
+        val maxValue = values.maxOrNull()?.coerceAtLeast(1e-7f) ?: 1f
+        for (g in 1..3) {
+            val y = size.height * g / 4
+            drawLine(Color(0xFF263746), Offset(0f, y), Offset(size.width, y), 1f)
+        }
+        val path = Path()
+        for (i in 0 until n) {
+            val x = size.width * i / (n - 1)
+            val magnitude = (values[i] / maxValue).coerceIn(0f, 1f)
+            val y = size.height * (1f - magnitude)
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path, Color(0xFF59D98E), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
+    }
+}
+
+@Composable
+private fun SmallMetric(label: String, value: String, modifier: Modifier) {
+    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2A36))) {
+        Column(Modifier.padding(10.dp)) {
+            Text(label, color = Color.LightGray, fontSize = 10.sp)
+            Text(value, color = Color.White, fontSize = 17.sp)
         }
     }
 }

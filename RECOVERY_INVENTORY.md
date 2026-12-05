@@ -48,13 +48,14 @@ Feedback CSV label counts:
 - `human`: 21
 - Remaining labels: 62 records across multiple labels
 
-## Missing from supplied archive
-- `models/audio_model.pt` — primary model checkpoint absent.
-- Secondary model checkpoint (`audio_model - Copy.pt`) absent.
-- Drone-specific model absent.
+## Model checkpoints recovered after the desktop archive
+- Primary checkpoint `audio_model.pt` was later supplied separately and is preserved in `model_conversion/checkpoints/`.
+- Secondary checkpoint `audio_model - Copy.pt` was later supplied separately and is preserved in `model_conversion/checkpoints/`.
+- Both load strictly into the recovered `SmallAudioCNN` architecture and contain seven classes each.
+- AI 3 drone-specific checkpoint remains absent / reserved.
 - `data/` audio dataset directories and WAV recordings absent.
 - `scripts/build_dataset.py` and `scripts/train_model.py` referenced by the UI/README absent.
-- No Android project or ONNX model present.
+- The supplied desktop archive itself contained no Android project or ONNX model. This Android project now includes dual-model ONNX integration source and an exporter; ONNX assets are generated locally by running the included script.
 - Two zero-byte entries named `0` and `1` have no usable content.
 
 ## Dependencies listed by source

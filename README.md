@@ -1,51 +1,52 @@
-# Drone Acoustic Detector — Android foundation
+# Drone Acoustic Detector — Android dual-AI source update
 
-This is the first native Android application foundation built from the recovered desktop project.
+Native Android application source based on the recovered desktop Python project.
 
-## Current implementation (Stage 2 foundation)
-- Kotlin + Jetpack Compose UI.
-- Runtime microphone permission request.
-- Native Android `AudioRecord` capture.
-- 16 kHz, mono, PCM 16-bit audio.
-- 200 ms frame processing.
-- Live RMS, peak, dBFS and captured-duration display.
-- Explicit stop on leaving the foreground. This is intentional until the microphone foreground service is added and validated.
+## Included now
+- Kotlin + Jetpack Compose interface.
+- Android `AudioRecord` microphone capture at 16 kHz, mono, PCM16.
+- 100 ms capture frames, live RMS / peak / dBFS, 1024-point FFT spectrum and strongest-bin Hz.
+- Two-second evidence WAV save, playback, share/export and human `drone` / `not_drone` feedback.
+- **AI 1 primary + AI 2 second-opinion integration code** using ONNX Runtime Android.
+- Android implementation of the desktop Librosa 64-band mel preprocessing.
+- Two original PyTorch checkpoints in `model_conversion/checkpoints/` and a Windows-friendly ONNX export/validation script.
+- The UI displays the two AI results separately and flags disagreements. AI scores are not presented as calibrated probabilities.
 
-## Not implemented yet
-- No AI classification is enabled. The recovered archive does not contain the referenced PyTorch checkpoint (`models/audio_model.pt`).
-- No drone confidence or alert is fabricated.
-- No background monitoring, recording library, playback, history, feedback or dataset manager in this first foundation.
+AI 3 remains reserved, matching the original desktop program.
 
-## Build on Windows 10
-1. Install Android Studio (current stable) and Android SDK Platform 35.
-2. Install JDK 17 (Android Studio's bundled JBR 17 is suitable).
-3. Open this folder in Android Studio.
-4. Allow Gradle sync to download dependencies.
-5. Connect the Samsung phone with Developer options and USB debugging enabled.
-6. Accept the phone's debugging prompt, then press Run.
+## Important: one-time model export before building the app
 
-A Gradle wrapper is not bundled in this initial handoff because Gradle is not installed in the generation environment. Android Studio can sync/build the imported Gradle project using its configured Gradle installation. Once Gradle 8.9 is installed and on PATH, build with:
+The `.pt` files are the originals and must be kept. Android loads ONNX copies, so run the included exporter once:
+
 ```powershell
-gradle :app:assembleDebug
+python -m pip install onnx onnxruntime
+python model_conversion\export_models.py
 ```
-The generated APK will be at `app\build\outputs\apk\debug\app-debug.apk`.
 
-## Architecture direction
-- `audio/`: device capture and audio frame metrics.
-- `domain/`: future detection/classification contracts.
-- `data/`: future recording, feedback and dataset persistence.
-- `inference/`: future ONNX Runtime adapter.
-- `ui/`: Compose screens.
+Run those commands from this project root, using the Python environment that can load the provided checkpoints. The script writes:
 
-The original Python desktop project is included separately in `original_desktop/` in the delivery ZIP as a source backup. The Android project does not modify it.
+- `app/src/main/assets/audio_model.onnx`
+- `app/src/main/assets/audio_model_copy.onnx`
+- `app/src/main/assets/model_labels.json`
 
-## Important technical compatibility note
-The desktop model uses a PyTorch CNN with a 64-bin Librosa mel spectrogram:
-- sample rate: 16,000 Hz
-- FFT: 1,024
-- hop length: 256
-- mel bins: 64
-- dB conversion and per-spectrogram standardization
-- CNN: Conv2d 1→16, 16→32, 32→64, adaptive average pool, linear classifier
+It also checks both ONNX exports against PyTorch on a deterministic input. Full instructions are in [README_MODEL_SETUP.md](README_MODEL_SETUP.md).
 
-A reliable ONNX port requires the original checkpoint and its exact `categories` metadata. The Android implementation must reproduce the same feature extraction and tensor dimensions before its output can be trusted.
+## Open in Android Studio
+
+1. Open this folder (the one containing `settings.gradle.kts`) in Android Studio.
+2. Let Gradle sync and download dependencies.
+3. Connect the Samsung phone with Developer options and USB debugging enabled.
+4. Accept the debugging prompt and press Run.
+5. Grant microphone permission. The app starts classifying after its first complete two-second audio window; later windows are evaluated every 0.5 seconds when the inference worker is free.
+
+A Gradle wrapper is not bundled. Android Studio can import the Gradle project using its configured Gradle installation. The ONNX Runtime Android dependency is already declared in `app/build.gradle.kts`.
+
+## Current boundaries / validation
+
+- Capture stops when the Activity leaves the foreground. A foreground microphone service for background monitoring is still a separate stage.
+- The ONNX export must be run on the user's Windows machine; ONNX packages were unavailable in the preparation environment.
+- The Kotlin mel preprocessor was compiled independently and compared against Librosa 0.11.0 on a two-second test tone (maximum absolute feature difference about `4.8e-7`).
+- The Python checkpoint loader was tested against both supplied checkpoints, and both load strictly into the original `SmallAudioCNN` with seven outputs.
+- A complete Android Gradle build, actual ONNX inference on Android, and Samsung microphone test have not yet been run. Do not treat model output as validated detection accuracy until comparison on representative WAV files is completed.
+
+The original desktop source is preserved in `original_desktop/`.
