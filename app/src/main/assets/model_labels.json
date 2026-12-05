@@ -1,0 +1,20 @@
+{
+  "ai1": [
+    "drone",
+    "human",
+    "nature",
+    "naute",
+    "not_drone",
+    "other",
+    "song"
+  ],
+  "ai2": [
+    "drone",
+    "drone_human",
+    "nature",
+    "naute",
+    "not_drone",
+    "other",
+    "song"
+  ]
+}

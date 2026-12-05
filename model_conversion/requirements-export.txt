@@ -1,0 +1,5 @@
+# Install into the same Python environment that can load the supplied checkpoints.
+# PyTorch is required too; do not replace an existing working PyTorch installation blindly.
+onnx>=1.16,<2
+onnxruntime>=1.18,<2
+numpy>=1.24
