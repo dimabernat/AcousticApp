@@ -50,3 +50,13 @@ A Gradle wrapper is not bundled. Android Studio can import the Gradle project us
 - A complete Android Gradle build, actual ONNX inference on Android, and Samsung microphone test have not yet been run. Do not treat model output as validated detection accuracy until comparison on representative WAV files is completed.
 
 The original desktop source is preserved in `original_desktop/`.
+
+## Automatic drone-event alerts and recordings (new)
+- The live detector raises a one-time on-screen flash and configurable vibration when the `drone` class crosses the found threshold.
+- A separate lost threshold plus a configurable confirmation delay avoids immediately ending an event when scores briefly dip. The default lost delay is 5 seconds.
+- Every detected event is automatically saved as WAV, including configurable pre-roll and post-roll audio (defaults: 2 seconds before and 2 seconds after the event closes).
+- The recordings view lists saved events, plays them, and displays the strongest FFT frequency measured at detection time.
+- Playing an event pauses live search. Returning from the recordings view resumes search only if it had been running before playback and the auto-resume setting is enabled.
+- Settings are persisted locally and include found/lost thresholds, lost delay, pre/post-roll, found/lost vibration, found flash, and playback auto-resume.
+
+The displayed Hz value is the strongest FFT bin at the moment the event was first detected; it is not a calibrated drone rotor frequency measurement. Model scores are still softmax scores, not calibrated probabilities. Test threshold settings against representative recordings before relying on alerts.

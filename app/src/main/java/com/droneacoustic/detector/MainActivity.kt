@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Vibrator
+import android.os.VibrationEffect
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,9 +30,11 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.droneacoustic.detector.audio.*
 import com.droneacoustic.detector.data.AudioEvidenceStore
+import com.droneacoustic.detector.data.DroneEvent
 import com.droneacoustic.detector.inference.DualAudioClassifier
 import com.droneacoustic.detector.inference.ModelPrediction
 import java.io.File
+import java.io.ByteArrayOutputStream
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -58,9 +61,24 @@ class MainActivity : ComponentActivity() {
     private var aiStatus by mutableStateOf("Loading AI models…")
     private var ai1Prediction by mutableStateOf<ModelPrediction?>(null)
     private var ai2Prediction by mutableStateOf<ModelPrediction?>(null)
+    private var detectedDrone by mutableStateOf(false)
+    private var screenFlash by mutableStateOf(false)
+    private var detectorSettings by mutableStateOf(DetectorSettings())
+    private var showSettings by mutableStateOf(false)
+    private var showRecordings by mutableStateOf(false)
+    private var droneEvents by mutableStateOf<List<DroneEvent>>(emptyList())
+    private var eventStatus by mutableStateOf("No drone event detected")
+    private var belowLostThresholdSince = 0L
+    private var eventCollecting = false
+    private var eventPostRemaining = -1
+    private val eventLock = Any()
+    private val eventSamples = ByteArrayOutputStream(160_000)
+    private var eventPeakHz = 0f
+    private var resumeMonitoringAfterRecordings = false
+    private var playbackPausedSearch = false
 
     // Evidence ring and classifier ring are separate: both retain the latest two seconds.
-    private val ring = ArrayDeque<Short>(32_000)
+    private val ring = ArrayDeque<Short>(160_000)
     private val classifierRing = ArrayDeque<Short>(32_000)
     private var classifierSamplesSinceLastRun = 0
     private lateinit var store: AudioEvidenceStore
@@ -74,6 +92,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store = AudioEvidenceStore(this)
+        detectorSettings = DetectorSettingsStore(this).load()
+        droneEvents = store.listDroneEvents()
         permissionGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         loadAiModels()
         setContent {
@@ -82,8 +102,11 @@ class MainActivity : ComponentActivity() {
                     Dashboard(
                         monitoring, rms, peak, dbfs, seconds, status, spectrum, peakHz,
                         latestClip?.name, feedbackStatus, aiStatus, ai1Prediction, ai2Prediction,
+                        detectedDrone, eventStatus, screenFlash, detectorSettings, showSettings, showRecordings, droneEvents,
                         { if (permissionGranted) startCapture() else permissionRequest.launch(Manifest.permission.RECORD_AUDIO) },
-                        ::stopCapture, ::saveEvidence, ::playEvidence, ::shareEvidence, ::review
+                        ::stopCapture, ::saveEvidence, ::playEvidence, ::shareEvidence, ::review,
+                        { showSettings = true }, { showRecordings = true; droneEvents = store.listDroneEvents() },
+                        ::saveSettings, { showSettings = false }, ::closeRecordings, ::playDroneEvent
                     )
                 }
             }
@@ -129,8 +152,26 @@ class MainActivity : ComponentActivity() {
 
     private fun processPcmFrame(frame: ShortArray) {
         synchronized(ring) {
-            frame.forEach { ring.addLast(it); if (ring.size > 32_000) ring.removeFirst() }
+            frame.forEach { ring.addLast(it); if (ring.size > 160_000) ring.removeFirst() }
         }
+        var completedEvent: Pair<ShortArray, Float>? = null
+        synchronized(eventLock) {
+            if (eventCollecting) {
+                frame.forEach { sample ->
+                    if (eventPostRemaining != 0) {
+                        eventSamples.write(sample.toInt() and 0xff)
+                        eventSamples.write((sample.toInt() shr 8) and 0xff)
+                        if (eventPostRemaining > 0) eventPostRemaining--
+                    }
+                }
+                if (eventPostRemaining == 0) {
+                    eventCollecting = false
+                    completedEvent = pcmBytesToShorts(eventSamples.toByteArray()) to eventPeakHz
+                    eventSamples.reset()
+                }
+            }
+        }
+        completedEvent?.let { event -> handler.post { persistDroneEvent(event.first, event.second) } }
         val completedWindow: FloatArray? = synchronized(classifierRing) {
             frame.forEach { classifierRing.addLast(it); if (classifierRing.size > 32_000) classifierRing.removeFirst() }
             classifierSamplesSinceLastRun += frame.size
@@ -151,6 +192,7 @@ class MainActivity : ComponentActivity() {
                             ai2Prediction = results.getOrNull(1)
                             val readyCount = results.count { it.ready }
                             aiStatus = if (readyCount == 2) "Both models analysing live audio" else aiEngine?.status ?: "AI unavailable"
+                            updateDroneState(results)
                         } else {
                             aiStatus = "AI engine is not available yet"
                         }
@@ -171,11 +213,155 @@ class MainActivity : ComponentActivity() {
         capture?.stop()
         capture = null
         monitoring = false
+        var partialEvent: Pair<ShortArray, Float>? = null
+        synchronized(eventLock) {
+            if (eventCollecting && eventSamples.size() > 0) partialEvent = pcmBytesToShorts(eventSamples.toByteArray()) to eventPeakHz
+            eventSamples.reset()
+            eventCollecting = false
+            eventPostRemaining = -1
+        }
+        partialEvent?.let { persistDroneEvent(it.first, it.second) }
+        detectedDrone = false
+        belowLostThresholdSince = 0L
         status = "Microphone stopped"
     }
 
+    private fun saveSettings(settings: DetectorSettings) {
+        detectorSettings = settings.copy(
+            lostThreshold = settings.lostThreshold.coerceAtMost(settings.foundThreshold)
+        )
+        DetectorSettingsStore(this).save(detectorSettings)
+    }
+
+    private fun droneScore(results: List<ModelPrediction>): Float? {
+        val scores = results.filter { it.ready }.mapNotNull { prediction ->
+            prediction.candidates.firstOrNull { it.first.equals("drone", ignoreCase = true) }?.second
+        }
+        return scores.maxOrNull()
+    }
+
+    private fun updateDroneState(results: List<ModelPrediction>) {
+        if (!monitoring) return
+        val score = droneScore(results) ?: return
+        val now = System.currentTimeMillis()
+        if (!detectedDrone && score >= detectorSettings.foundThreshold) {
+            detectedDrone = true
+            belowLostThresholdSince = 0L
+            eventStatus = "DRONE FOUND · ${(score * 100).toInt()}% model score"
+            beginDroneEvent()
+            if (detectorSettings.vibrateOnFound) vibrate(longPulse = true)
+            if (detectorSettings.flashOnFound) {
+                screenFlash = true
+                handler.postDelayed({ screenFlash = false }, 280)
+            }
+        } else if (detectedDrone) {
+            if (score < detectorSettings.lostThreshold) {
+                if (belowLostThresholdSince == 0L) belowLostThresholdSince = now
+                val elapsed = (now - belowLostThresholdSince) / 1000L
+                if (elapsed >= detectorSettings.lostDelaySeconds) {
+                    detectedDrone = false
+                    belowLostThresholdSince = 0L
+                    eventStatus = "DRONE LOST"
+                    if (detectorSettings.vibrateOnLost) vibrate(longPulse = false)
+                    endDroneEvent()
+                }
+            } else {
+                belowLostThresholdSince = 0L
+                eventStatus = "DRONE DETECTED · ${(score * 100).toInt()}% model score"
+            }
+        }
+    }
+
+    private fun beginDroneEvent() {
+        val preSamples = synchronized(ring) { ring.toShortArray() }
+        val wanted = detectorSettings.preRollSeconds * 16_000
+        synchronized(eventLock) {
+            if (eventCollecting && eventPostRemaining >= 0) {
+                // A new detection during the post-roll extends the same event instead of discarding it.
+                eventPostRemaining = -1
+            } else {
+                eventSamples.reset()
+                preSamples.takeLast(wanted).forEach { sample ->
+                    eventSamples.write(sample.toInt() and 0xff)
+                    eventSamples.write((sample.toInt() shr 8) and 0xff)
+                }
+                eventPeakHz = peakHz
+                eventPostRemaining = -1
+                eventCollecting = true
+            }
+        }
+    }
+
+    private fun endDroneEvent() {
+        val postSamples = detectorSettings.postRollSeconds * 16_000
+        var completed: Pair<ShortArray, Float>? = null
+        synchronized(eventLock) {
+            if (!eventCollecting) return
+            if (postSamples <= 0) {
+                eventCollecting = false
+                completed = pcmBytesToShorts(eventSamples.toByteArray()) to eventPeakHz
+                eventSamples.reset()
+            } else {
+                eventPostRemaining = postSamples
+            }
+        }
+        completed?.let { persistDroneEvent(it.first, it.second) }
+    }
+
+    private fun pcmBytesToShorts(bytes: ByteArray): ShortArray = ShortArray(bytes.size / 2) { index ->
+        val low = bytes[index * 2].toInt() and 0xff
+        val high = bytes[index * 2 + 1].toInt() shl 8
+        (low or high).toShort()
+    }
+
+    private fun persistDroneEvent(samples: ShortArray, detectedPeakHz: Float) {
+        if (samples.isEmpty()) return
+        val file = store.saveDroneEvent(samples, detectedPeakHz)
+        latestClip = file
+        droneEvents = store.listDroneEvents()
+        eventStatus = "Saved drone event: ${file.name}"
+    }
+
+    private fun vibrate(longPulse: Boolean) {
+        runCatching {
+            val vibrator = getSystemService(Vibrator::class.java)
+            if (vibrator?.hasVibrator() == true) {
+                vibrator.vibrate(VibrationEffect.createOneShot(if (longPulse) 260L else 90L, if (longPulse) 190 else 90))
+            }
+        }
+    }
+
+    private fun playDroneEvent(event: DroneEvent) {
+        if (!playbackPausedSearch) {
+            resumeMonitoringAfterRecordings = monitoring
+            playbackPausedSearch = true
+            if (monitoring) stopCapture()
+        }
+        latestClip = event.file
+        try {
+            player?.release()
+            player = AndroidMediaPlayer().apply {
+                setDataSource(event.file.absolutePath)
+                setOnCompletionListener { it.release(); player = null; feedbackStatus = "Playback finished" }
+                prepare()
+                start()
+            }
+            feedbackStatus = "Playing ${event.file.name} · ${String.format(Locale.US, "%.1f", event.peakHz)} Hz"
+        } catch (e: Exception) { feedbackStatus = "Playback failed: ${e.message}" }
+    }
+
+    private fun closeRecordings() {
+        showRecordings = false
+        if (playbackPausedSearch) {
+            playbackPausedSearch = false
+            val shouldResume = resumeMonitoringAfterRecordings && detectorSettings.autoResumeAfterPlayback
+            resumeMonitoringAfterRecordings = false
+            if (shouldResume && permissionGranted) startCapture()
+        }
+    }
+
     private fun saveEvidence() {
-        val samples = synchronized(ring) { ring.toShortArray() }
+        val samples = synchronized(ring) { ring.toShortArray().takeLast(32_000).toShortArray() }
         if (samples.isEmpty()) { feedbackStatus = "Start listening before saving evidence"; return }
         latestClip = store.saveClip(samples)
         feedbackStatus = "Saved ${latestClip?.name}"
@@ -183,10 +369,11 @@ class MainActivity : ComponentActivity() {
 
     private fun playEvidence() {
         val file = latestClip ?: return
+        if (monitoring) stopCapture()
         try {
             player?.release()
             player = AndroidMediaPlayer().apply { setDataSource(file.absolutePath); prepare(); start() }
-            feedbackStatus = "Playing saved audio"
+            feedbackStatus = "Playing saved audio · live search paused"
         } catch (e: Exception) { feedbackStatus = "Playback failed: ${e.message}" }
     }
 
@@ -227,14 +414,33 @@ class MainActivity : ComponentActivity() {
 private fun Dashboard(
     monitoring: Boolean, rms: Float, peak: Float, dbfs: Float, seconds: Float, status: String,
     spectrum: FloatArray, peakHz: Float, clipName: String?, feedback: String, aiStatus: String,
-    ai1: ModelPrediction?, ai2: ModelPrediction?, onStart: () -> Unit, onStop: () -> Unit,
-    onSave: () -> Unit, onPlay: () -> Unit, onShare: () -> Unit, onReview: (Boolean) -> Unit
+    ai1: ModelPrediction?, ai2: ModelPrediction?, detectedDrone: Boolean, eventStatus: String, screenFlash: Boolean,
+    settings: DetectorSettings, showSettings: Boolean, showRecordings: Boolean, events: List<DroneEvent>,
+    onStart: () -> Unit, onStop: () -> Unit, onSave: () -> Unit, onPlay: () -> Unit,
+    onShare: () -> Unit, onReview: (Boolean) -> Unit, onOpenSettings: () -> Unit, onOpenRecordings: () -> Unit,
+    onSaveSettings: (DetectorSettings) -> Unit, onCloseSettings: () -> Unit,
+    onCloseRecordings: () -> Unit, onPlayEvent: (DroneEvent) -> Unit
 ) {
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
-            Text("DRONE ACOUSTIC DETECTOR", color = Color.White, fontSize = 20.sp)
-            Text("Live acoustic analysis · dual AI", color = Color(0xFF9FB3C8), fontSize = 12.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("DRONE ACOUSTIC DETECTOR", color = Color.White, fontSize = 20.sp)
+                    Text("Live acoustic analysis · dual AI", color = Color(0xFF9FB3C8), fontSize = 12.sp)
+                }
+                TextButton(onClick = onOpenSettings) { Text("SETTINGS") }
+            }
         }
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = if (detectedDrone) Color(0xFF59352A) else Color(0xFF1B2A36))) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(if (detectedDrone) "DRONE DETECTED" else "DRONE STATUS", color = if (detectedDrone) Color(0xFFFFC36B) else Color.White, fontSize = 16.sp)
+                    Text(eventStatus, color = Color(0xFFB8C7D3), fontSize = 12.sp)
+                }
+            }
+        }
+        item { Button(onClick = onOpenRecordings, modifier = Modifier.fillMaxWidth()) { Text("DRONE RECORDINGS (${events.size})") } }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF1B2A36))) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -311,6 +517,68 @@ private fun Dashboard(
         }
         item { Text("Input: 16 kHz · mono · PCM16 · FFT 1024 · AI window 2.0 sec / hop 0.5 sec", color = Color(0xFF78909C), fontSize = 10.sp) }
     }
+    if (screenFlash) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.78f)))
+    if (showSettings) SettingsDialog(settings, onSaveSettings, onCloseSettings)
+    if (showRecordings) RecordingsDialog(events, onPlayEvent, onCloseRecordings)
+    }
+}
+
+@Composable
+private fun SettingsDialog(settings: DetectorSettings, onSave: (DetectorSettings) -> Unit, onDismiss: () -> Unit) {
+    var draft by remember(settings) { mutableStateOf(settings) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Detector settings") },
+        text = {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.heightIn(max = 560.dp)) {
+                item { Text("Found threshold: ${(draft.foundThreshold * 100).toInt()}%") ; Slider(draft.foundThreshold, { v -> draft = draft.copy(foundThreshold = v, lostThreshold = draft.lostThreshold.coerceAtMost(v)) }, valueRange = 0.05f..1f) }
+                item { Text("Lost threshold: ${(draft.lostThreshold * 100).toInt()}%") ; Slider(draft.lostThreshold, { v -> draft = draft.copy(lostThreshold = v.coerceAtMost(draft.foundThreshold)) }, valueRange = 0.05f..1f) }
+                item { Text("Lost confirmation delay: ${draft.lostDelaySeconds} sec") ; Slider(draft.lostDelaySeconds.toFloat(), { draft = draft.copy(lostDelaySeconds = it.toInt()) }, valueRange = 1f..20f, steps = 18) }
+                item { Text("Pre-event recording: ${draft.preRollSeconds} sec") ; Slider(draft.preRollSeconds.toFloat(), { draft = draft.copy(preRollSeconds = it.toInt()) }, valueRange = 0f..10f, steps = 9) }
+                item { Text("Post-event recording: ${draft.postRollSeconds} sec") ; Slider(draft.postRollSeconds.toFloat(), { draft = draft.copy(postRollSeconds = it.toInt()) }, valueRange = 0f..10f, steps = 9) }
+                item { SettingSwitch("Vibrate when drone is found", draft.vibrateOnFound) { draft = draft.copy(vibrateOnFound = it) } }
+                item { SettingSwitch("Vibrate when drone is lost", draft.vibrateOnLost) { draft = draft.copy(vibrateOnLost = it) } }
+                item { SettingSwitch("Flash screen when drone is found", draft.flashOnFound) { draft = draft.copy(flashOnFound = it) } }
+                item { SettingSwitch("Resume search after leaving recordings", draft.autoResumeAfterPlayback) { draft = draft.copy(autoResumeAfterPlayback = it) } }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(draft); onDismiss() }) { Text("SAVE") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("CANCEL") } }
+    )
+}
+
+@Composable
+private fun SettingSwitch(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f), fontSize = 13.sp)
+        Switch(checked, onChange)
+    }
+}
+
+@Composable
+private fun RecordingsDialog(events: List<DroneEvent>, onPlay: (DroneEvent) -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Detected drone recordings") },
+        text = {
+            if (events.isEmpty()) Text("No automatic drone recordings yet.") else LazyColumn(Modifier.heightIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(events.size) { index ->
+                    val event = events[index]
+                    Card {
+                        Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(event.timestamp, fontSize = 12.sp)
+                                Text("Peak frequency: ${String.format(Locale.US, "%.1f", event.peakHz)} Hz", fontSize = 12.sp)
+                                Text(event.file.name, fontSize = 9.sp, color = Color.Gray)
+                            }
+                            TextButton(onClick = { onPlay(event) }) { Text("PLAY") }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text("BACK") } }
+    )
 }
 
 @Composable
